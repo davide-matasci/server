@@ -25,9 +25,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build in Alpine
         run: |
-          docker run --rm -v "$PWD:/repo" alpine:3 sh /repo/selfhost/home-server/build-bundle.sh /repo/out
+          docker run --rm -v "$PWD:/repo" alpine:3.24 sh /repo/selfhost/home-server/build-bundle.sh /repo/out
       - name: Boot test
         run: sh selfhost/home-server/boot-test.sh out
+      - name: Boot test on the latest Alpine (newest Node)
+        run: sh selfhost/home-server/boot-test.sh out 3
 
   test:
     if: github.repository != 'standardnotes/server'

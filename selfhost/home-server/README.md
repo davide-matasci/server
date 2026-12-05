@@ -16,6 +16,10 @@ Docker stack in `../`. It runs on any Alpine (musl) Linux root, and so on
 | `../../.github/workflows/fork.home-server.yml` | on every merge to `main`: builds and boot-tests the tarball for x86_64 and aarch64 and publishes it as the latest release |
 | `../../.github/workflows/fork.pr.yml` | on pull requests: builds and boot-tests the tarball, runs lint, unit tests and the home-server end-to-end suites |
 
+The bundle is built on Alpine 3.24 (Node 24) and boot-tested there and on the latest Alpine (Node 26 at
+the time of writing). A JWT dependency (`buffer-equal-constant-time`) is patched for Node 25+, which
+removed `SlowBuffer` (`.yarn/patches`).
+
 Tested on Alpine 3.24 / Node 24 (Linux kernel): register, sync a note,
 sign in from a fresh browser, registration lock, restart. On myos: Node's
 JIT, threads and an HTTP server pass on the Linux layer; the full server

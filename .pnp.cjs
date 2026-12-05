@@ -8890,10 +8890,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["buffer-equal-constant-time", [\
-      ["npm:1.0.1", {\
-        "packageLocation": "./.yarn/cache/buffer-equal-constant-time-npm-1.0.1-41826f3419-80bb945f5d.zip/node_modules/buffer-equal-constant-time/",\
+      ["patch:buffer-equal-constant-time@npm%3A1.0.1#~/.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch::version=1.0.1&hash=21b98d", {\
+        "packageLocation": "./.yarn/cache/buffer-equal-constant-time-patch-bed587bd10-6860c90232.zip/node_modules/buffer-equal-constant-time/",\
         "packageDependencies": [\
-          ["buffer-equal-constant-time", "npm:1.0.1"]\
+          ["buffer-equal-constant-time", "patch:buffer-equal-constant-time@npm%3A1.0.1#~/.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch::version=1.0.1&hash=21b98d"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -13073,7 +13073,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/jwa-npm-1.4.1-4f19d6572c-0bc002b71d.zip/node_modules/jwa/",\
         "packageDependencies": [\
           ["jwa", "npm:1.4.1"],\
-          ["buffer-equal-constant-time", "npm:1.0.1"],\
+          ["buffer-equal-constant-time", "patch:buffer-equal-constant-time@npm%3A1.0.1#~/.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch::version=1.0.1&hash=21b98d"],\
           ["ecdsa-sig-formatter", "npm:1.0.11"],\
           ["safe-buffer", "npm:5.2.1"]\
         ],\
