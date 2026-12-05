@@ -6,7 +6,7 @@ set -eu
 OUT="$(cd "${1:?usage: boot-test.sh OUT_DIR}" && pwd)"
 tarball="$(ls "$OUT"/sn-home-server-musl-*.tar.gz | head -1)"
 
-docker run --rm -v "$tarball:/bundle.tar.gz:ro" alpine:3 sh -euc '
+docker run --rm -v "$tarball:/bundle.tar.gz:ro" alpine:3.24 sh -euc '
   apk add --no-cache nodejs redis curl >/dev/null
   tar xzf /bundle.tar.gz -C /opt
   mkdir -p /var/lib/sn

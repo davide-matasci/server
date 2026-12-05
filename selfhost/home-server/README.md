@@ -16,6 +16,10 @@ Docker stack in `../`. It runs on any Alpine (musl) Linux root, and so on
 | `../../.github/workflows/fork.home-server.yml` | on every merge to `main`: builds and boot-tests the tarball for x86_64 and aarch64 and publishes it as the latest release |
 | `../../.github/workflows/fork.pr.yml` | on pull requests: builds and boot-tests the tarball, runs lint, unit tests and the home-server end-to-end suites |
 
+Needs Node 24 or older: on Node 25+ (Alpine 3.25 and later) the server does not start, because a
+JWT dependency (`buffer-equal-constant-time`) uses `SlowBuffer`, which Node removed. Builds and the boot
+test are therefore pinned to Alpine 3.24; keep the host's Alpine root on 3.24 too.
+
 Tested on Alpine 3.24 / Node 24 (Linux kernel): register, sync a note,
 sign in from a fresh browser, registration lock, restart. On myos: Node's
 JIT, threads and an HTTP server pass on the Linux layer; the full server
